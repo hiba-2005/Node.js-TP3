@@ -1,0 +1,383 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #eef3fb;
+  --card: rgba(255, 255, 255, 0.75);
+  --primary: #1e40af;
+  --primary-light: #2563eb;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dbe3f0;
+  --shadow: 0 10px 30px rgba(30, 64, 175, 0.12);
+  --radius: 18px;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #edf2fb, #dfe8f7);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* fond décoratif */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(60px);
+  opacity: 0.35;
+}
+
+body::before {
+  width: 280px;
+  height: 280px;
+  background: #60a5fa;
+  top: 40px;
+  left: -60px;
+}
+
+body::after {
+  width: 300px;
+  height: 300px;
+  background: #93c5fd;
+  bottom: 20px;
+  right: -80px;
+}
+
+header {
+  background: linear-gradient(90deg, #1e3a8a, #1d4ed8);
+  color: white;
+  padding: 20px 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+nav {
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  position: relative;
+  transition: 0.25s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: white;
+  transition: width 0.25s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+main {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.page-card {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 35px;
+  animation: fadeUp 0.7s ease;
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary);
+  font-size: 2.4rem;
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-top: -10px;
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+.form-add {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 14px;
+  margin-bottom: 28px;
+  animation: fadeIn 0.9s ease;
+}
+
+.form-add input,
+.form-inline input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 0.98rem;
+  transition: 0.25s ease;
+}
+
+.form-add input:focus,
+.form-inline input:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  transform: translateY(-1px);
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 13px 18px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: white;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.form-add button {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  min-width: 110px;
+}
+
+.form-add button:hover {
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.user-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.user-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+  transition: 0.25s ease;
+  animation: fadeUp 0.45s ease;
+}
+
+.user-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.form-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.form-inline input {
+  min-width: 180px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  min-width: 56px;
+}
+
+.btn-edit:hover {
+  box-shadow: 0 8px 16px rgba(245, 158, 11, 0.25);
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  min-width: 56px;
+}
+
+.btn-delete:hover {
+  box-shadow: 0 8px 16px rgba(220, 38, 38, 0.25);
+}
+
+.error {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  text-align: center;
+  font-weight: bold;
+  animation: shakeSoft 0.35s ease;
+}
+
+.success-box {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+  font-size: 1.05rem;
+}
+
+footer {
+  margin-top: 50px;
+  background: linear-gradient(90deg, #0f172a, #111827);
+  color: white;
+  text-align: center;
+  padding: 18px;
+  font-size: 1rem;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shakeSoft {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-3px);
+  }
+  60% {
+    transform: translateX(3px);
+  }
+}
+
+.highlight {
+  animation: pulseOnce 1s ease;
+}
+
+@keyframes pulseOnce {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(37, 99, 235, 0);
+  }
+}
+
+@media (max-width: 992px) {
+  .form-add {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-add button {
+    grid-column: span 2;
+  }
+
+  .user-list li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-inline {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .page-card {
+    padding: 22px;
+  }
+
+  .form-add {
+    grid-template-columns: 1fr;
+  }
+
+  .form-add button {
+    grid-column: auto;
+  }
+
+  .form-inline input {
+    min-width: 100%;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 6px 8px;
+  }
+}
